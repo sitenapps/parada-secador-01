@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#00482a">
+<title>Parada Secador 01 · Andamento</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo">
+  <button id="btnMenu" class="btn-menu" aria-label="Abrir menu">☰</button>
+  <span class="crumb">PCM / <b>Parada</b></span>
+  <span class="chip">Canoas</span>
+  <span class="marca">Bianchini</span>
+</header>
+
+<div id="veu" class="veu"></div>
+<aside id="lateral" class="lateral">
+  <div class="logo">Bianchini</div>
+  <div class="sistema"><b>Parada</b> <span>Secador 01</span> <i id="status" class="status">desconectado</i></div>
+  <nav id="menu">
+    <p>Visão geral</p>
+    <a href="#geral" data-v="geral"><span>▦</span> Gestão à vista</a>
+    <a href="#curvas" data-v="curvas"><span>∿</span> Curvas S</a>
+    <p>Especialidades</p>
+    <a href="#mec" data-v="mec"><span class="pt mec"></span> Mecânica <em id="m-mec"></em></a>
+    <a href="#ele" data-v="ele"><span class="pt ele"></span> Elétrica <em id="m-ele"></em></a>
+    <a href="#cald" data-v="cald"><span class="pt cald"></span> Caldeiraria <em id="m-cald"></em></a>
+  </nav>
+  <div class="lateral-pe">
+    <button id="btnTema" class="btn-leve">◐ Claro / escuro</button>
+    <button id="btnSair" class="btn-leve">Sair</button>
+  </div>
+</aside>
+
+<main>
+  <div class="cabeca">
+    <div>
+      <h1 id="titulo">Gestão à vista</h1>
+      <p id="subtitulo">Parada anual · Secador 01 · 08/12/2026 a 10/02/2027</p>
+    </div>
+    <div class="acoes">
+      <input id="busca" type="search" placeholder="TAG ou atividade">
+      <button id="btnAtualizar" class="btn">Atualizar dados</button>
+    </div>
+  </div>
+  <div class="filtros" id="filtros">
+    <label>Especialidade
+      <select id="fArea">
+        <option value="">Todas as especialidades</option>
+        <option value="mec">Mecânica</option>
+        <option value="ele">Elétrica</option>
+        <option value="cald">Caldeiraria</option>
+      </select></label>
+    <label>Setor
+      <select id="fSetor"><option value="">Todos os setores</option></select></label>
+    <label>Situação
+      <select id="fSit">
+        <option value="">Todas</option>
+        <option value="nao">Não iniciado</option>
+        <option value="and">Em andamento</option>
+        <option value="ok">Concluído</option>
+      </select></label>
+  </div>
+  <p class="info" id="info"></p>
+  <div id="aviso" class="aviso" hidden></div>
+  <div id="conteudo"></div>
+  <footer>desenvolvido por Victor Mezzomo</footer>
+</main>
+
+<div id="login" class="login" hidden>
+  <form id="formLogin">
+    <div class="logo">Bianchini</div>
+    <h2>Parada Secador 01</h2>
+    <p>Digite o código de acesso para ver o andamento.</p>
+    <label id="campoUrl" hidden>Endereço da conexão (termina em /exec)
+      <input id="inUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec"></label>
+    <label>Código de acesso
+      <input id="inCodigo" type="password" autocomplete="current-password" required></label>
+    <p id="erroLogin" class="erro" hidden></p>
+    <button class="btn">Entrar</button>
+  </form>
+</div>
+
+<button id="btnTopo" class="btn-topo" aria-label="Voltar ao topo">↑</button>
+<div id="dica" class="dica" hidden></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
