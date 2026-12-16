@@ -3,10 +3,11 @@
  * Lê a planilha (somente leitura) e devolve um JSON pro site, mediante código de acesso.
  *
  * 1. Cole o ID da planilha em PLANILHA_ID.
- * 2. Rode a função configurar() uma vez: ela autoriza e mostra o código de acesso no registro.
+ * 2. Cole em CODIGO_HASH o SHA-256 do código de acesso (em maiúsculas) e rode configurar() uma vez pra autorizar.
  * 3. Implantar > Nova implantação > App da Web | Executar como: Eu | Quem pode acessar: Qualquer pessoa.
  */
 const PLANILHA_ID = 'COLE_AQUI_O_ID_DA_PLANILHA';
+const CODIGO_HASH = 'COLE_AQUI_O_HASH_DO_CODIGO';
 
 const AREAS = [
   { id: 'mec',  nome: 'Mecânica',    aba: 'MECÂNICA - 01',    curva: 'CURVA S - Mecânica - 01',
@@ -18,27 +19,21 @@ const AREAS = [
 ];
 
 function configurar() {
-  const p = PropertiesService.getScriptProperties();
-  let k = p.getProperty('CODIGO');
-  if (!k) {
-    k = Utilities.getUuid().replace(/-/g, '').slice(0, 10);
-    p.setProperty('CODIGO', k);
-  }
   SpreadsheetApp.openById(PLANILHA_ID).getName();
-  Logger.log('Código de acesso do painel: ' + k);
 }
 
-function trocarCodigo() {
-  PropertiesService.getScriptProperties().deleteProperty('CODIGO');
-  configurar();
+// Compara sem diferenciar maiúsculas. O código em si não fica no script, só o SHA-256 dele em maiúsculas.
+function hash_(s) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(s || '').trim().toUpperCase(), Utilities.Charset.UTF_8)
+    .map(function (b) { return ('0' + (b & 255).toString(16)).slice(-2); }).join('');
 }
 
 function doPost(e) {
   let out;
   try {
     const req = JSON.parse(e.postData.contents);
-    const k = PropertiesService.getScriptProperties().getProperty('CODIGO');
-    if (!k || String(req.k || '') !== k) {
+    
+    if (hash_(req.k) !== CODIGO_HASH) {
       out = { erro: 'codigo' };
     } else {
       const ss = SpreadsheetApp.openById(PLANILHA_ID);

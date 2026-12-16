@@ -70,10 +70,10 @@ input,select{font:inherit;color:var(--tinta);background:var(--cartao);border:1px
 .abas{display:flex;gap:4px;flex-wrap:wrap}
 .abas button{font:inherit;font-size:12px;border:1px solid var(--borda);background:none;color:var(--suave);border-radius:99px;padding:6px 10px;cursor:pointer}
 .abas button.on{background:var(--verde);border-color:var(--verde);color:#fff}
-.legenda{display:flex;gap:14px;font-size:12px;color:var(--suave);margin-top:6px;flex-wrap:wrap}
+.legenda{display:flex;justify-content:center;gap:14px;font-size:12px;color:var(--suave);margin-top:6px;flex-wrap:wrap}
 .legenda i{display:inline-block;width:20px;vertical-align:middle;margin-right:6px;border-top:2px solid var(--cor)}
 .legenda i.trac{border-top-style:dashed;--cor:var(--previsto)}
-svg.curva{display:block;width:100%;height:auto;touch-action:pan-y}
+svg.curva{display:block;width:100%;max-width:680px;margin:0 auto;height:auto;touch-action:pan-y}
 svg.curva text{fill:var(--suave);font-size:11px}
 details.tabela{margin-top:8px;font-size:12px}
 details.tabela summary{cursor:pointer;color:var(--suave);padding:4px 0}
@@ -130,7 +130,7 @@ footer{text-align:center;font-size:9px;color:var(--suave);opacity:.28;padding:34
   .acoes input{flex:1}
   .filtros label{flex-basis:100%;max-width:none}
   input,select{font-size:16px}
-  svg.curva text{font-size:19px}
+  svg.curva text{font-size:14px}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .kpi strong{font-size:22px}
   .eq summary{grid-template-columns:1fr auto}

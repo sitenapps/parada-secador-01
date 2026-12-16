@@ -101,8 +101,12 @@
     const x = i => E + (W - E - D) * i / Math.max(fim, 1), y = v => T + (H - T - B) * (1 - v / max);
     let s = '';
     for (let g = 0; g <= 4; g++) { const v = max * g / 4; s += `<line x1="${E}" x2="${W - D}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grade)"/><text x="${E - 6}" y="${y(v) + 4}" text-anchor="end">${fmt(v, v % 1 ? 1 : 0)}%</text>`; }
-    const passo = Math.ceil((fim + 1) / 7);
-    for (let i = 0; i <= fim; i += passo) s += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${c.datas[i]}</text>`;
+    // Datas espaçadas por igual, sempre com a primeira e a última.
+    const nRot = Math.min(innerWidth <= 820 ? 5 : 7, fim + 1);
+    for (let k = 0; k < nRot; k++) {
+      const i = Math.round(k * fim / Math.max(nRot - 1, 1));
+      s += `<text x="${x(i)}" y="${H - 8}" text-anchor="${k === 0 ? 'start' : k === nRot - 1 ? 'end' : 'middle'}">${c.datas[i]}</text>`;
+    }
     if (ih >= 0 && ih <= fim) s += `<line x1="${x(ih)}" x2="${x(ih)}" y1="${T}" y2="${H - B}" stroke="var(--suave)" stroke-opacity=".35"/>`;
     const caminho = arr => { let d = '', pen = false; for (let i = 0; i <= fim; i++) { if (arr[i] == null) continue; d += (pen ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(arr[i]).toFixed(1); pen = true; } return d; };
     s += `<path d="${caminho(c.previsto)}" fill="none" stroke="var(--previsto)" stroke-width="2" stroke-dasharray="6 4"/>`;
