@@ -197,9 +197,13 @@
   function desenhar() {
     const v = vista();
     $('titulo').textContent = NOMES[v];
-    document.querySelectorAll('#menu a').forEach(a => a.classList.toggle('ativo', a.dataset.v === v));
+    document.querySelectorAll('#menu a, #navCel a').forEach(a => a.classList.toggle('ativo', a.dataset.v === v));
     $('fArea').parentElement.hidden = !['geral', 'curvas'].includes(v);
     $('fSetor').parentElement.hidden = $('fSit').parentElement.hidden = v === 'curvas';
+    // No celular os filtros ficam recolhidos: o botão avisa quantos estão valendo nesta tela.
+    const ligados = ['fArea', 'fSetor', 'fSit'].filter(id => $(id).value && !$(id).parentElement.hidden).length;
+    $('nFiltros').textContent = ligados ? ` (${ligados})` : '';
+    $('btnFiltros').classList.toggle('ligado', ligados > 0);
     $('dica').hidden = true;
     if (!dados) return;
     for (const a of dados.areas) $('m-' + a.id).textContent = pct(a.pct);
@@ -267,6 +271,15 @@
   $('btnTema').onclick = () => tema(document.documentElement.dataset.tema === 'escuro' ? 'claro' : 'escuro');
   $('btnSair').onclick = () => { guarda.tirar('parada.codigo'); location.reload(); };
   $('btnTopo').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+  $('btnTemaCel').onclick = $('btnTema').onclick;
+  $('btnSairCel').onclick = $('btnSair').onclick;
+  $('btnFiltros').onclick = () => $('btnFiltros').setAttribute('aria-expanded', document.body.classList.toggle('com-filtros'));
+  $('btnBusca').onclick = () => {
+    const aberta = document.body.classList.toggle('com-busca');
+    $('btnBusca').setAttribute('aria-expanded', aberta);
+    if (aberta) $('busca').focus();
+    else if ($('busca').value) { $('busca').value = ''; desenhar(); }
+  };
   addEventListener('scroll', () => $('btnTopo').classList.toggle('ver', scrollY > 300), { passive: true });
   $('formLogin').onsubmit = e => {
     e.preventDefault();

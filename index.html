@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#00482a">
 <title>Parada Secador 01 · Andamento</title>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <header class="topo">
@@ -46,6 +46,10 @@
       <button id="btnAtualizar" class="btn">Atualizar dados</button>
     </div>
   </div>
+  <div class="chips">
+    <button id="btnBusca" type="button" aria-expanded="false">🔍 Buscar TAG</button>
+    <button id="btnFiltros" type="button" aria-expanded="false" aria-controls="filtros">☰ Filtros<span id="nFiltros"></span></button>
+  </div>
   <div class="filtros" id="filtros">
     <label>Especialidade
       <select id="fArea">
@@ -63,6 +67,10 @@
         <option value="and">Em andamento</option>
         <option value="ok">Concluído</option>
       </select></label>
+    <div class="extras-cel">
+      <button id="btnTemaCel" type="button" class="btn-leve">◐ Claro / escuro</button>
+      <button id="btnSairCel" type="button" class="btn-leve">Sair</button>
+    </div>
   </div>
   <p class="info" id="info"></p>
   <div id="aviso" class="aviso" hidden></div>
@@ -84,10 +92,17 @@
   </form>
 </div>
 
+<nav id="navCel" class="nav-cel" aria-label="Seções">
+  <a href="#geral" data-v="geral"><b>▦</b>Início</a>
+  <a href="#curvas" data-v="curvas"><b>∿</b>Curva S</a>
+  <a href="#mec" data-v="mec"><b>⚙</b>Mecânica</a>
+  <a href="#ele" data-v="ele"><b>⚡</b>Elétrica</a>
+  <a href="#cald" data-v="cald"><b>⚒</b>Caldeir.</a>
+</nav>
 <button id="btnTopo" class="btn-topo" aria-label="Voltar ao topo">↑</button>
 <div id="dica" class="dica" hidden></div>
 
 <script src="config.js?v=2"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
