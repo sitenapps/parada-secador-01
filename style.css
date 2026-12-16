@@ -125,6 +125,9 @@ footer{position:fixed;right:12px;bottom:calc(5px + env(safe-area-inset-bottom));
 .chips,.nav-cel,.extras-cel{display:none}
 @media (max-width:820px){
   .topo{padding:0 10px;gap:8px}
+  .topo .chip{display:none}
+  .topo .crumb{font-size:12.5px;line-height:1.2;min-width:0}
+  .marca{height:24px}
   #subtitulo{display:none}
   h1{font-size:19px;margin:4px 0}
   .cabeca{align-items:center}
