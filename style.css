@@ -39,7 +39,7 @@ nav a em:empty{display:none}
 .pt{background:var(--cor)}
 .lateral-pe{margin-top:auto;display:grid;gap:6px}
 .btn-leve{border:1px solid var(--borda);background:var(--cartao);color:var(--tinta);border-radius:99px;padding:8px;cursor:pointer;font:inherit;font-size:12.5px}
-main{margin-left:216px;padding:60px 22px 14px;min-height:100vh}
+main{margin-left:216px;padding:60px 22px 34px;min-height:100vh}
 .cabeca{display:flex;align-items:flex-start;gap:12px;justify-content:space-between;flex-wrap:wrap}
 h1{margin:6px 0 2px;font-size:23px}
 .cabeca p{margin:0;color:var(--suave)}
@@ -57,7 +57,7 @@ input,select{font:inherit;color:var(--tinta);background:var(--cartao);border:1px
 .kpi{background:var(--cartao);border:1px solid var(--borda);border-left:4px solid var(--cor,var(--verde));border-radius:11px;padding:10px 12px;min-width:0}
 .kpi small{display:block;font-size:12px;font-weight:600}
 .kpi strong{display:block;font-size:26px;line-height:1.2;margin:3px 0;font-variant-numeric:tabular-nums}
-.kpi span{display:block;font-size:11.5px;color:var(--suave)}
+.kpi span{display:block;font-size:13px;color:var(--suave)}
 .desvio{display:inline-block!important;font-weight:700;margin-top:3px}
 .desvio.bom{color:var(--bom)!important}
 .desvio.ruim{color:var(--critico)!important}
@@ -108,9 +108,9 @@ th:first-child,td:first-child{text-align:left}
 .eq li span:last-child{flex:none;font-variant-numeric:tabular-nums;color:var(--suave)}
 .eq li.feito span:last-child{color:var(--bom);font-weight:600}
 .dica{position:fixed;z-index:60;pointer-events:none;background:var(--cartao);color:var(--tinta);border:1px solid var(--borda);border-radius:8px;padding:7px 9px;font-size:12px;box-shadow:0 6px 18px rgba(0,0,0,.14);font-variant-numeric:tabular-nums}
-.btn-topo{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;width:46px;height:46px;border-radius:50%;border:0;background:var(--verde);color:#fff;font-size:21px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.22);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.btn-topo{position:fixed;right:16px;bottom:calc(30px + env(safe-area-inset-bottom));z-index:40;width:46px;height:46px;border-radius:50%;border:0;background:var(--verde);color:#fff;font-size:21px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.22);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
 .btn-topo.ver{opacity:1;visibility:visible}
-footer{text-align:center;font-size:9px;color:var(--suave);opacity:.28;padding:34px 0 calc(8px + env(safe-area-inset-bottom))}
+footer{position:fixed;right:12px;bottom:calc(5px + env(safe-area-inset-bottom));z-index:55;font-size:11.5px;color:var(--suave);opacity:.7;pointer-events:none}
 .login{position:fixed;inset:0;z-index:50;background:var(--fundo);display:grid;place-items:center;padding:20px}
 .login form{width:min(380px,100%);background:var(--cartao);border:1px solid var(--borda);border-radius:16px;padding:22px;display:grid;gap:12px}
 .login h2{margin:6px 0 0;text-align:center}
@@ -125,7 +125,7 @@ footer{text-align:center;font-size:9px;color:var(--suave);opacity:.28;padding:34
   .lateral{transform:translateX(-105%);transition:transform .22s;width:min(270px,84vw)}
   .lateral.aberta{transform:none}
   .veu.aberto{display:block;position:fixed;inset:44px 0 0;background:rgba(0,0,0,.35);z-index:24}
-  main{margin-left:0;padding:56px 12px 14px}
+  main{margin-left:0;padding:56px 12px 34px}
   .acoes{width:100%}
   .acoes input{flex:1}
   .filtros label{flex-basis:100%;max-width:none}
