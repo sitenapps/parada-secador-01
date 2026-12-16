@@ -12,7 +12,7 @@
     tirar(k) { try { localStorage.removeItem(k); } catch {} }
   };
 
-  let dados = null, ultima = 0, buscando = false, areaCurva = 'mec', zoom = 'hoje';
+  let dados = null, ultima = 0, buscando = false, areaCurva = 'mec', zoom = 'tudo';
 
   const apiUrl = () => window.CONFIG.API_URL || guarda.ler('parada.url');
 
@@ -99,16 +99,19 @@
     const fim = zoom === 'hoje' ? Math.min(n - 1, Math.max(13, ih + 7)) : n - 1;
     const real = c.realizado.slice(0, n);
     if (ih >= 0 && c.datas[ih] === hoje().ddmm) real[ih] = a.pct;
-    const W = 640, H = 250, E = 38, D = 14, T = 14, B = 28;
+    // Desenha na largura real do painel: ocupa tudo sem o texto crescer junto.
+    const cel = innerWidth <= 820;
+    const W = Math.max(280, $('conteudo').clientWidth - 30), H = cel ? 240 : 320, E = 38, D = 14, T = 14, B = 28;
     let max = Math.max(...c.previsto.slice(0, fim + 1), ...real.slice(0, fim + 1).map(x => x || 0));
     max = [5, 10, 20, 30, 40, 50, 100].find(x => x >= max) || 100;
     const x = i => E + (W - E - D) * i / Math.max(fim, 1), y = v => T + (H - T - B) * (1 - v / max);
     let s = '';
     for (let g = 0; g <= 4; g++) { const v = max * g / 4; s += `<line x1="${E}" x2="${W - D}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grade)"/><text x="${E - 6}" y="${y(v) + 4}" text-anchor="end">${fmt(v, v % 1 ? 1 : 0)}%</text>`; }
     // Datas espaçadas por igual, sempre com a primeira e a última.
-    const nRot = Math.min(innerWidth <= 820 ? 5 : 7, fim + 1);
+    const nRot = Math.min(Math.max(3, Math.floor((W - E - D) / (cel ? 58 : 66)) + 1), fim + 1);
     for (let k = 0; k < nRot; k++) {
       const i = Math.round(k * fim / Math.max(nRot - 1, 1));
+      s += `<line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${H - B}" stroke="var(--grade)"/><circle cx="${x(i)}" cy="${y(c.previsto[i])}" r="3" fill="var(--previsto)"/>`;
       s += `<text x="${x(i)}" y="${H - 8}" text-anchor="${k === 0 ? 'start' : k === nRot - 1 ? 'end' : 'middle'}">${c.datas[i]}</text>`;
     }
     if (ih >= 0 && ih <= fim) s += `<line x1="${x(ih)}" x2="${x(ih)}" y1="${T}" y2="${H - B}" stroke="var(--suave)" stroke-opacity=".35"/>`;
@@ -119,7 +122,7 @@
     if (u >= 0) s += `<circle cx="${x(u)}" cy="${y(real[u])}" r="5" fill="var(--${a.id})" stroke="var(--cartao)" stroke-width="2"/>`;
     s += `<line class="mira" y1="${T}" y2="${H - B}" stroke="var(--tinta)" stroke-opacity=".3" visibility="hidden"/>`;
     const linhas = c.datas.map((d, i) => `<tr><td>${d}</td><td>${pct(c.previsto[i])}</td><td>${real[i] == null ? '—' : pct(real[i])}</td></tr>`).join('');
-    return `<svg class="curva" viewBox="0 0 ${W} ${H}" role="img" aria-label="Curva S ${a.nome}: previsto e realizado" data-area="${a.id}" data-fim="${fim}">${s}</svg>
+    return `<svg class="curva" viewBox="0 0 ${W} ${H}" role="img" aria-label="Curva S ${a.nome}: previsto e realizado" data-area="${a.id}" data-fim="${fim}" data-w="${W}">${s}</svg>
       <div class="legenda"><span><i class="trac"></i>Previsto</span><span><i style="--cor:var(--${a.id})"></i>Realizado</span></div>
       <details class="tabela"><summary>Ver em tabela</summary><div class="rolagem"><table><thead><tr><th>Data</th><th>Previsto</th><th>Realizado</th></tr></thead><tbody>${linhas}</tbody></table></div></details>`;
   }
@@ -158,7 +161,7 @@
       ${kpi('HH total', fmt(hh, 0), 'disponível ' + fmt(areas.reduce((s, x) => s + (x.hhDisp || 0), 0), 0) + ' HH')}
     </div>
     <div class="grade">
-      <section class="painel"><header><h3>Curva S</h3>
+      <section class="painel largo"><header><h3>Curva S</h3>
         <div class="abas">${areas.map(x => `<button data-curva="${x.id}" class="${x.id === areaCurva ? 'on' : ''}">${x.nome}</button>`).join('')}</div></header>
         ${botoesZoom()}${graficoCurva(a)}</section>
       <section class="painel"><header><h3>Realizado × previsto para hoje</h3></header>
@@ -224,9 +227,9 @@
     document.querySelectorAll('.mira').forEach(m => m.setAttribute('visibility', 'hidden'));
     if (!svg || !dados) { $('dica').hidden = true; return; }
     const a = dados.areas.find(x => x.id === svg.dataset.area), fim = +svg.dataset.fim;
-    const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * 640;
-    const i = Math.max(0, Math.min(fim, Math.round((px - 38) / (640 - 52) * fim)));
-    const m = svg.querySelector('.mira'), mx = 38 + 588 * i / Math.max(fim, 1);
+    const W = +svg.dataset.w, r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W;
+    const i = Math.max(0, Math.min(fim, Math.round((px - 38) / (W - 52) * fim)));
+    const m = svg.querySelector('.mira'), mx = 38 + (W - 52) * i / Math.max(fim, 1);
     m.setAttribute('x1', mx); m.setAttribute('x2', mx); m.setAttribute('visibility', 'visible');
     let real = a.curva.realizado[i];
     if (a.curva.datas[i] === hoje().ddmm) real = a.pct;
@@ -263,6 +266,12 @@
       if (vista() === 'curvas' && com) location.hash = com.id;
     }
     desenhar();
+  });
+  let larguraTela = innerWidth, tRedim;
+  addEventListener('resize', () => {
+    if (innerWidth === larguraTela) return;
+    larguraTela = innerWidth;
+    clearTimeout(tRedim); tRedim = setTimeout(desenhar, 200);
   });
   addEventListener('hashchange', () => { menu(false); desenhar(); scrollTo(0, 0); });
   $('btnMenu').onclick = () => menu(!$('lateral').classList.contains('aberta'));
