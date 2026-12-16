@@ -15,10 +15,12 @@
 body{margin:0;background:var(--fundo);color:var(--tinta);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .topo{position:fixed;inset:0 0 auto;height:44px;z-index:30;background:var(--topo);color:#fff;display:flex;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid #00a45c}
 .chip{background:rgba(255,255,255,.12);border-radius:99px;padding:2px 10px;font-size:12px}
-.marca{margin-left:auto;font-weight:700;font-style:italic;letter-spacing:.3px}
+.marca{margin-left:auto;height:28px;width:auto;display:block}
 .btn-menu{display:none;background:none;border:0;color:#fff;font-size:22px;padding:6px 8px;cursor:pointer}
 .lateral{position:fixed;top:44px;bottom:0;left:0;width:216px;z-index:25;background:var(--cartao);border-right:1px solid var(--borda);display:flex;flex-direction:column;padding:14px 10px}
-.logo{border:1px solid var(--borda);border-radius:10px;padding:14px;text-align:center;font-size:23px;font-weight:800;font-style:italic;color:var(--verde);background:#fff}
+.logo{border:1px solid var(--borda);border-radius:10px;padding:10px 14px;background:#fff;display:grid;place-items:center}
+.logo img{display:block;width:100%;max-width:150px;height:auto}
+.login .logo img{max-width:190px}
 .sistema{margin:16px 6px 6px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
 .sistema b{font-size:19px}
 .sistema span{color:var(--suave);font-size:12px}
@@ -61,6 +63,7 @@ input,select{font:inherit;color:var(--tinta);background:var(--cartao);border:1px
 .desvio{display:inline-block!important;font-weight:700;margin-top:3px}
 .desvio.bom{color:var(--bom)!important}
 .desvio.ruim{color:var(--critico)!important}
+.desvio.igual{color:var(--suave)!important}
 .grade{display:grid;gap:12px;margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr))}
 .painel{background:var(--cartao);border:1px solid var(--borda);border-radius:11px;padding:12px 14px;min-width:0}
 .painel.largo{grid-column:1/-1}
@@ -125,7 +128,8 @@ footer{position:fixed;right:12px;bottom:calc(5px + env(safe-area-inset-bottom));
   .lateral{transform:translateX(-105%);transition:transform .22s;width:min(270px,84vw)}
   .lateral.aberta{transform:none}
   .veu.aberto{display:block;position:fixed;inset:44px 0 0;background:rgba(0,0,0,.35);z-index:24}
-  main{margin-left:0;padding:56px 12px 34px}
+  main{margin-left:0;padding:56px 12px 14px}
+  footer{position:static;text-align:right;padding:22px 0 calc(4px + env(safe-area-inset-bottom))}
   .acoes{width:100%}
   .acoes input{flex:1}
   .filtros label{flex-basis:100%;max-width:none}

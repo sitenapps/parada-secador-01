@@ -83,9 +83,13 @@
   function kpi(titulo, valor, sub, cor) {
     return `<div class="kpi" style="--cor:var(--${cor || 'verde'})"><small>${titulo}</small><strong>${valor}</strong><span>${sub}</span></div>`;
   }
+  function desvio(d) {
+    if (Math.round(Math.abs(d) * 10) === 0) return '<span class="desvio igual">● no previsto</span>';
+    return `<span class="desvio ${d > 0 ? 'bom' : 'ruim'}">${d > 0 ? '▲ adiantada' : '▼ atrasada'} ${fmt(Math.abs(d))} p.p.</span>`;
+  }
   function kpiArea(a) {
-    const prev = previstoHoje(a), d = a.pct - prev, ok = d >= 0;
-    return kpi(a.nome, pct(a.pct), `previsto hoje ${pct(prev)}<br><span class="desvio ${ok ? 'bom' : 'ruim'}">${ok ? '▲ adiantada' : '▼ atrasada'} ${fmt(Math.abs(d))} p.p.</span>`, a.id);
+    const prev = previstoHoje(a), d = a.pct - prev;
+    return kpi(a.nome, pct(a.pct), `previsto hoje ${pct(prev)}<br>${desvio(d)}`, a.id);
   }
 
   function graficoCurva(a) {
@@ -142,7 +146,7 @@
     const a = areas.find(x => x.id === areaCurva);
     return `<div class="rotulo">Avanço físico · ponderado por HH</div>
     <div class="kpis">
-      ${kpi('Avanço geral', pct(real), `previsto hoje ${pct(prev)}<br><span class="desvio ${d >= 0 ? 'bom' : 'ruim'}">${d >= 0 ? '▲ adiantada' : '▼ atrasada'} ${fmt(Math.abs(d))} p.p.</span>`)}
+      ${kpi('Avanço geral', pct(real), `previsto hoje ${pct(prev)}<br>${desvio(d)}`)}
       ${areas.map(kpiArea).join('')}
       ${kpi('Dia da parada', dia + ' / ' + total, (total - dia) + ' dias até 10/02', 'roxo')}
     </div>
